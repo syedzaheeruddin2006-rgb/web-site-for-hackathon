@@ -1,0 +1,355 @@
+npm create vite@latest sparkly-ai -- --template react-ts
+cd sparkly-ai
+npm install
+npm install tailwindcss @tailwindcss/vite lucide-react react-router-dom framer-motion
+vite.config.ts
+import { defineConfig } from 'vite'
+import react from '@vitejs/plugin-react'
+import tailwindcss from '@tailwindcss/vite'
+
+export default defineConfig({
+  plugins: [react(), tailwindcss()],
+})
+src/index.css
+@import "tailwindcss";
+
+body {
+  margin: 0;
+  background: #020817;
+  color: white;
+  font-family: Inter, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1e293b;
+  border-radius: 10px;
+}
+src/main.tsx
+import React from "react";
+import ReactDOM from "react-dom/client";
+import { BrowserRouter, Routes, Route } from "react-router-dom";
+import "./index.css";
+import Landing from "./pages/Landing";
+import Dashboard from "./pages/Dashboard";
+import ChatPage from "./pages/ChatPage";
+
+ReactDOM.createRoot(document.getElementById("root")!).render(
+  <React.StrictMode>
+    <BrowserRouter>
+      <Routes>
+        <Route path="/" element={<Landing />} />
+        <Route path="/app" element={<Dashboard />} />
+        <Route path="/chat" element={<ChatPage />} />
+      </Routes>
+    </BrowserRouter>
+  </React.StrictMode>
+);
+src/components/Navbar.tsx
+export default function Navbar() {
+  return (
+    <div className="flex justify-between items-center px-10 py-6">
+      <div className="flex items-center gap-3">
+        <div className="w-12 h-12 rounded-xl bg-blue-900 flex items-center justify-center">
+          ✨
+        </div>
+
+        <h1 className="text-3xl font-bold">Sparkly</h1>
+      </div>
+
+      <div className="flex gap-4">
+        <button className="text-white">Sign in</button>
+
+        <button className="bg-blue-800 px-6 py-3 rounded-xl">
+          Get started
+        </button>
+      </div>
+    </div>
+  );
+}
+src/components/Hero.tsx
+import { motion } from "framer-motion";
+
+export default function Hero() {
+  return (
+    <div className="grid lg:grid-cols-2 gap-10 items-center px-10 py-20">
+      <div>
+        <div className="bg-slate-900 border border-slate-700 rounded-full px-5 py-2 inline-block mb-6">
+          AI-powered learning, built for engineers
+        </div>
+
+        <h1 className="text-7xl font-black leading-tight">
+          Your personal <span className="text-blue-800">AI tutor</span> for
+          every subject & code.
+        </h1>
+
+        <p className="text-slate-400 text-xl mt-8 leading-9">
+          Pick any engineering subject or programming language. Sparkly
+          designs a 10-chapter learning path tailored to your level.
+        </p>
+
+        <div className="flex gap-5 mt-10">
+          <button className="bg-blue-800 px-8 py-4 rounded-xl text-lg">
+            Start learning free
+          </button>
+
+          <button className="border border-slate-700 px-8 py-4 rounded-xl">
+            See how it works
+          </button>
+        </div>
+      </div>
+
+      <motion.div
+        animate={{ y: [0, -15, 0] }}
+        transition={{ repeat: Infinity, duration: 4 }}
+        className="relative h-[500px] bg-black rounded-3xl overflow-hidden border border-slate-800"
+      >
+        <div className="absolute w-24 h-24 bg-blue-400 rounded-full top-40 left-40 shadow-2xl" />
+
+        {[1, 2, 3, 4, 5].map((i) => (
+          <div
+            key={i}
+            className="absolute bg-slate-900 border-b-4 border-cyan-400 rounded-md"
+            style={{
+              width: "220px",
+              height: "40px",
+              right: `${i * 30}px`,
+              top: `${i * 70}px`,
+              transform: "rotate(-15deg)",
+            }}
+          />
+        ))}
+      </motion.div>
+    </div>
+  );
+}
+src/components/Features.tsx
+const features = [
+  {
+    title: "10-chapter pathways",
+    desc: "Every topic auto-structured into 10 progressive chapters.",
+  },
+  {
+    title: "Every coding language",
+    desc: "Python, C++, JS, Java, SQL and more.",
+  },
+  {
+    title: "Adaptive quizzes",
+    desc: "5-question quizzes with instant explanations.",
+  },
+  {
+    title: "Upload & summarise",
+    desc: "Drop PDFs and get chapter breakdowns instantly.",
+  },
+  {
+    title: "Streaming answers",
+    desc: "Real-time markdown explanations and diagrams.",
+  },
+  {
+    title: "Built for engineers",
+    desc: "Math, EE, CS, signals, mechanics and more.",
+  },
+];
+
+export default function Features() {
+  return (
+    <div className="px-10 py-24">
+      <h2 className="text-6xl font-black text-center">
+        Everything you need to level up
+      </h2>
+
+      <div className="grid lg:grid-cols-3 gap-8 mt-20">
+        {features.map((feature) => (
+          <div
+            key={feature.title}
+            className="bg-slate-950 border border-slate-800 rounded-3xl p-8"
+          >
+            <div className="w-16 h-16 rounded-2xl bg-blue-900 mb-6"></div>
+
+            <h3 className="text-3xl font-bold mb-4">{feature.title}</h3>
+
+            <p className="text-slate-400">{feature.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+src/pages/Landing.tsx
+import Navbar from "../components/Navbar";
+import Hero from "../components/Hero";
+import Features from "../components/Features";
+
+export default function Landing() {
+  return (
+    <div className="bg-[#020817] min-h-screen text-white">
+      <Navbar />
+      <Hero />
+      <Features />
+
+      <div className="px-10 pb-20">
+        <div className="bg-gradient-to-r from-slate-700 to-blue-900 rounded-[40px] p-24 text-center">
+          <h2 className="text-7xl font-black text-black">
+            Ready to learn smarter?
+          </h2>
+
+          <p className="text-black text-2xl mt-5">
+            Join Sparkly and turn any engineering topic into a structured
+            journey.
+          </p>
+
+          <button className="bg-black px-10 py-5 rounded-2xl mt-10 text-xl">
+            Start free
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}
+src/components/Sidebar.tsx
+import {
+  BookOpen,
+  Brain,
+  Upload,
+  LogOut,
+} from "lucide-react";
+
+export default function Sidebar() {
+  return (
+    <div className="w-[280px] h-screen bg-slate-950 border-r border-slate-800 p-5 fixed">
+      <h1 className="text-4xl font-black mb-10">Sparkly</h1>
+
+      <div className="space-y-4">
+        <button className="w-full bg-blue-900 p-4 rounded-xl flex gap-3">
+          <BookOpen />
+          Subjects
+        </button>
+
+        <button className="w-full p-4 rounded-xl flex gap-3">
+          <Brain />
+          Quiz me
+        </button>
+
+        <button className="w-full p-4 rounded-xl flex gap-3">
+          <Upload />
+          Upload & summarise
+        </button>
+      </div>
+
+      <button className="absolute bottom-10 flex gap-3">
+        <LogOut />
+        Sign out
+      </button>
+    </div>
+  );
+}
+src/pages/Dashboard.tsx
+import Sidebar from "../components/Sidebar";
+
+const subjects = [
+  "Mathematics",
+  "Physics",
+  "Mechanics",
+  "Electronics",
+  "Electrical",
+  "Signals & Systems",
+  "Thermodynamics",
+  "Data Structures",
+  "Python",
+  "JavaScript",
+  "C++",
+  "Java",
+];
+
+export default function Dashboard() {
+  return (
+    <div className="bg-[#020817] text-white min-h-screen">
+      <Sidebar />
+
+      <div className="ml-[300px] p-10">
+        <h1 className="text-7xl font-black leading-tight">
+          What shall we explore today?
+        </h1>
+
+        <p className="text-slate-400 text-2xl mt-5">
+          Tap a subject and Sparkly will design a 10 chapter path.
+        </p>
+
+        <div className="grid lg:grid-cols-3 gap-8 mt-14">
+          {subjects.map((subject) => (
+            <div
+              key={subject}
+              className="bg-slate-950 border border-slate-800 rounded-3xl p-8"
+            >
+              <div className="w-16 h-16 bg-blue-900 rounded-2xl mb-6"></div>
+
+              <h2 className="text-3xl font-bold">{subject}</h2>
+
+              <p className="text-slate-400 mt-3">
+                0/10 chapters · adaptive
+              </p>
+
+              <div className="h-2 bg-slate-800 rounded-full mt-5">
+                <div className="w-0 h-full bg-cyan-400 rounded-full"></div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+src/pages/ChatPage.tsx
+import Sidebar from "../components/Sidebar";
+
+export default function ChatPage() {
+  return (
+    <div className="bg-[#020817] text-white min-h-screen">
+      <Sidebar />
+
+      <div className="ml-[300px] flex flex-col h-screen">
+        <div className="p-8 border-b border-slate-800">
+          <h1 className="text-3xl font-bold">Engineering Mathematics</h1>
+        </div>
+
+        <div className="flex-1 overflow-y-auto p-10">
+          <div className="max-w-4xl">
+            <div className="bg-slate-900 border border-slate-700 rounded-3xl p-8">
+              <p className="text-2xl leading-10">
+                Consider the following system of equations:
+                <br />
+                2x + 3y = 8
+                <br />
+                x + 2y = 5
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div className="p-6 border-t border-slate-800">
+          <div className="bg-slate-950 border border-slate-700 rounded-2xl p-5 flex">
+            <input
+              className="bg-transparent flex-1 outline-none text-xl"
+              placeholder="Ask anything — math, physics, code..."
+            />
+
+            <button className="bg-blue-900 px-8 py-3 rounded-xl">
+              Send
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+Run
+npm run dev
+Open
+http://localhost:5173
